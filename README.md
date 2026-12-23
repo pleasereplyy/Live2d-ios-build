@@ -1,0 +1,3 @@
+# Experimental iOS JogAmp build
+Source snapshots supplied by the user. Create a private GitHub repository, commit the extracted contents (including .github), then run Actions > Build JogAmp for iOS ARM64 > Run workflow. Download ios-jogamp-build-results. Logs are uploaded even on failure. Local macOS alternative: install JDK 21, Ant and Xcode, populate gluegen/jcpp from its upstream repository, then run bash build-ios.sh.
+This is an untested build recipe, not a working Cubism port. Native binaries must be verified for iOS, signed and integrated with Amethyst; desktop OpenGL and Cubism Core remain unresolved. The jcpp dependency is fetched from upstream and is not pinned to the original snapshot commit.
