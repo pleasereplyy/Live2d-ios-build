@@ -1,0 +1,31 @@
+name: JogAmp iOS build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify JogAmp inputs
+        run: |
+          test -f Natives/JogAmp/libgluegen_rt.a
+          test -f Natives/JogAmp/libjogl_mobile.a
+          test -f Natives/JogAmp/libnativewindow_ios.a
+          test -f Natives/JogAmp/libnewt_head.a
+      - name: Install tools
+        run: brew install cmake ldid ant
+      - name: Compile diagnostic probe
+        run: |
+          mkdir -p diagnostic/classes
+          javac -cp JavaApp/libs/jogamp-ios/gluegen-rt.jar:JavaApp/libs/jogamp-ios/jogl-all-mobile.jar -d diagnostic/classes diagnostic/src/com/example/jogamp/IosJogAmpProbe.java
+          jar --create --file diagnostic/IosJogAmpProbe.jar --main-class com.example.jogamp.IosJogAmpProbe -C diagnostic/classes .
+      - name: Build unsigned iOS package
+        run: |
+          export SDKPATH="$(xcrun --sdk iphoneos --show-sdk-path)"
+          make -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 SLIMMED=1 TROLLSTORE_JIT_ENT=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amethyst-jogamp-ios
+          path: |
+            artifacts/*
+            diagnostic/IosJogAmpProbe.jar
