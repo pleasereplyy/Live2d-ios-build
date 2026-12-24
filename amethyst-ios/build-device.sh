@@ -26,7 +26,7 @@ fetch_source AFNetworking AFNetworking d9f589cc2c1fe9d55eb5eea00558010afea7a41e
 brew list make >/dev/null 2>&1 || brew install make
 # The unsigned build only uses native and java. Neither target signs the app.
 sed '/^ifneq ($(call METHOD_DEPCHECK,ldid),1)/,+2d' Makefile > Device.mk
-gmake -f Device.mk -o dep_mg BOOTJDK="$JAVA_HOME/bin" SDKPATH="$sdk" native java
+gmake -k -f Device.mk -o dep_mg BOOTJDK="$JAVA_HOME/bin" SDKPATH="$sdk" native java
 cp -R Natives/build/AngelAuraAmethyst.app "$app"
 cp -R Natives/resources/. "$app/"
 mkdir -p "$app/Base.lproj" "$app/libs" "$app/java_runtimes/java-25-openjdk"
