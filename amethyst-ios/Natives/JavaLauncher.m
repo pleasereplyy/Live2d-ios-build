@@ -13,7 +13,6 @@
 
 #import "ios_uikit_bridge.h"
 #import "JavaLauncher.h"
-#include "jogamp_static_jni.h"
 #import "LauncherPreferences.h"
 #import "MinecraftOptionUtils.h"
 #import "PLLogOutputView.h"
@@ -293,7 +292,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     }
 
     // Setup Caciocavallo
-    margv[++margc] = "-Dos.name=iOS";
     margv[++margc] = "-Djava.awt.headless=false";
     margv[++margc] = "-Dcacio.font.fontmanager=sun.awt.X11FontManager";
     margv[++margc] = "-Dcacio.font.fontscaler=sun.font.FreetypeFontScaler";
@@ -388,7 +386,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
         return -2;
     }
 
-    JogAmpStartStaticJNIRegistration();
     NSLog(@"[Init] Calling JLI_Launch");
 
     // Cr4shed known issue: exit after crash dump,

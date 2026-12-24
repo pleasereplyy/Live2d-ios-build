@@ -99,7 +99,6 @@ add_executable(AngelAuraAmethyst
   main.m
   main_hook.m
   JavaLauncher.m
-  jogamp_static_jni.m
   external/fishhook/fishhook.c
   UIKit+hook.m
 
@@ -182,13 +181,8 @@ if("${CMAKE_HOST_SYSTEM_NAME}" MATCHES "Linux|^GNU$|Android")
 target_sources(AngelAuraAmethyst PUBLIC non_darwin_utils.m)
 endif()
 
-set(JOGAMP_LIB_DIR "${CMAKE_CURRENT_LIST_DIR}/JogAmp")
-set(JOGAMP_LIBS "${JOGAMP_LIB_DIR}/libgluegen_rt.a" "${JOGAMP_LIB_DIR}/libnativewindow_ios.a" "${JOGAMP_LIB_DIR}/libnewt_head.a" "${JOGAMP_LIB_DIR}/libjogl_mobile.a")
-set(JOGAMP_FORCE_LOAD "-Wl,-force_load,${JOGAMP_LIB_DIR}/libgluegen_rt.a" "-Wl,-force_load,${JOGAMP_LIB_DIR}/libnativewindow_ios.a" "-Wl,-force_load,${JOGAMP_LIB_DIR}/libnewt_head.a" "-Wl,-force_load,${JOGAMP_LIB_DIR}/libjogl_mobile.a")
 target_link_libraries(AngelAuraAmethyst
   PUBLIC AFNetworking
-  ${JOGAMP_LIBS}
-  ${JOGAMP_FORCE_LOAD}
   lzma
   "-F'${CMAKE_CURRENT_LIST_DIR}/build'"
   "-F'${CMAKE_CURRENT_LIST_DIR}/resources/Frameworks'"

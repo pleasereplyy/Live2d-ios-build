@@ -1,0 +1,35 @@
+name: Amethyst iOS JNI
+on:
+  push:
+    branches: ['codex/amethyst-jogamp-ios-20261224073622']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: amethyst-ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+      - run: bash diagnostic/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: amethyst-ios/diagnostic/IosJogAmpProbe.jar
+          if-no-files-found: error
+      - run: bash build-device.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: amethyst-ios/Amethyst-JogAmp-unsigned.ipa
+          compression-level: 0
+          if-no-files-found: error
