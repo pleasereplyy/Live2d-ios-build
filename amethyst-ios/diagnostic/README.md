@@ -1,3 +1,1 @@
-# iOS JogAmp diagnostic
-
-The workflow compiles `IosJogAmpProbe.jar` against the supplied GlueGen and JOGL mobile JARs. Run it through Amethyst's Java launcher. Expected initial output includes `IOS` and `ARM64`. `GLProfile.initSingleton()` then tests the statically registered JNI entry points and iOS OpenGL path.
+Run bash diagnostic/build.sh from amethyst-ios with JDK 21. Transfer IosJogAmpProbe.jar to Files and use Execute JAR in the signed diagnostic build. Look for Java 25, four library loads, IOS ARM64, GL availability, the renderer and PASS GLES red pixel. A successful build alone does not test the offscreen GLES context.
