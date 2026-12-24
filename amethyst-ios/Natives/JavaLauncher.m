@@ -186,6 +186,9 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     NSLog(@"[JavaLauncher] Looking for Java %d or later", minVersion);
     NSString *javaHome = getSelectedJavaHome(defaultJRETag, minVersion);
 
+    if (launchJar && [[launchTarget lastPathComponent] isEqualToString:@"IosJogAmpProbe.jar"]) {
+        javaHome = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"java_runtimes/java-25-openjdk"];
+    }
     if (javaHome == nil) {
         UIKit_returnToSplitView();
         BOOL isExecuteJar = [defaultJRETag isEqualToString:@"execute_jar"];
