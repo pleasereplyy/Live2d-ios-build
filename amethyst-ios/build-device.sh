@@ -7,7 +7,9 @@ for lib in gluegen_rt nativewindow_ios jogl_mobile newt_head; do
   cp Natives/JogAmp/lib$lib.a jni/$lib.o
   xcrun otool -l jni/$lib.o | grep -A3 LC_VERSION_MIN_IPHONEOS
   out=jni/lib$lib.dylib
-  xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 -dynamiclib jni/$lib.o \
+  deps=""
+  if [[ $lib == newt_head ]]; then deps=jni/libnativewindow_ios.dylib; fi
+  xcrun --sdk iphoneos clang -Wl,-rpath,@loader_path $deps -arch arm64 -miphoneos-version-min=14.0 -dynamiclib jni/$lib.o \
     -Wl,-alias,_JNI_OnLoad_$lib,_JNI_OnLoad -install_name @rpath/lib$lib.dylib \
     -framework UIKit -framework Foundation -framework QuartzCore -framework OpenGLES -framework CoreFoundation -o "$out"
   xcrun nm -gU "$out" > jni/$lib.symbols
